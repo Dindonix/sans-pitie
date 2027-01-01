@@ -1,6 +1,6 @@
 import type { CardAction, CardDefinition, CardText, CardView } from '../types/card'
 import type { Deal, Game, Settings } from '../types/game'
-import { getCard } from './cards'
+import { getCard, getCardText } from './cards'
 import { formatText } from './formatText'
 import { getActiveRules, getEndedRule, type PlacedRule } from './rules'
 
@@ -53,8 +53,9 @@ export function getGameView(game: Game, settings: Settings): GameView {
       formatText(text, settings, { a: getName(aId), b: getName(bId) })
 
   function getCardView(source: Deal): CardView {
-    const { kind, timer, ruleDuration, action, ...texts } = getCard(source.cardId)
-    const text = texts[settings.language]
+    const definition = getCard(source.cardId)
+    const { kind, timer, ruleDuration, action } = definition
+    const text = getCardText(definition, settings)
     const format = formatFor(source)
     return {
       kind,
@@ -68,7 +69,7 @@ export function getGameView(game: Game, settings: Settings): GameView {
   }
 
   const getLabel = ({ deal: source }: PlacedRule) =>
-    formatFor(source)(getCard(source.cardId)[settings.language].rule ?? '')
+    formatFor(source)(getCardText(getCard(source.cardId), settings).rule ?? '')
 
   function getRuleView(rule: PlacedRule): RuleView {
     const { text, outcomes } = getCardView(rule.deal)

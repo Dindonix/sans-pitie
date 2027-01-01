@@ -4,7 +4,7 @@ import { MIN_PLAYERS } from '../game/validatePlayers'
 export const fr = {
   home: {
     tagline: 'Un téléphone qui tourne, des cartes sans pitié.',
-    audience: 'Entre adultes, avec ou sans alcool.',
+    audience: 'Entre adultes, à partir de 3 joueurs.',
     resume: 'Reprendre la partie',
     progress: (number: number, names: string) => `Carte ${number}, avec ${names}`,
     newGame: 'Nouvelle partie',
@@ -60,7 +60,8 @@ export const fr = {
   options: {
     title: 'Options',
     language: 'Langue',
-    alcoholFree: 'Sans alcool, avec des points',
+    festive: 'Mode festif',
+    festiveHint: '(distribue des gorgées à tes amis)',
     sound: 'Sons',
     editPlayers: 'Changer les joueurs',
     restart: 'Rejouer avec les mêmes joueurs',
@@ -68,8 +69,9 @@ export const fr = {
     quit: 'Retour au menu',
     close: 'Reprendre',
     cancel: 'Annuler',
+    skip: 'Chacun peut passer une carte, sans se justifier.',
     safety:
-      "Chacun peut passer une carte ou jouer sans alcool. Personne ne conduit après. Quelqu'un est impossible à réveiller ou respire mal : sur le côté, on reste avec lui et on appelle le 15 ou le 112.",
+      "Chacun peut passer une carte ou jouer sans alcool, en repassant aux points. Personne ne conduit après. Quelqu'un est impossible à réveiller ou respire mal : sur le côté, on reste avec lui et on appelle le 15 ou le 112.",
   },
   guide: {
     steps: [
@@ -79,13 +81,12 @@ export const fr = {
     ],
     vocabularyTitle: 'Le vocabulaire',
     vocabulary: [
-      { term: 'Prendre', text: 'Tu bois, ou tu gagnes des points en mode sans alcool.' },
+      { term: 'Prendre', text: 'Tu reçois des points, ou des gorgées en mode festif.' },
       { term: 'Distribuer', text: 'Tu choisis qui prend, une ou plusieurs personnes.' },
       { term: 'Le plus désigné', text: "Celui que le plus de monde pointe. En cas d'égalité, tous les ex æquo." },
       { term: 'Changer', text: 'Une carte ne vous plaît pas ? Remplacez-la, sans pénalité.' },
     ],
-    alcoholFree:
-      'Sans alcool, notez vos points : à la fin, celui qui en a le moins gagne.',
+    score: 'Notez vos points : à la fin, celui qui en a le moins gagne.',
     kindsTitle: 'Les cartes',
     close: 'Compris',
   },
@@ -95,6 +96,6 @@ export const fr = {
     verite: { label: 'Vérité', help: 'Une question gênante, ou une mission secrète.' },
     regle: { label: 'Règle', help: "Elle s'applique pendant plusieurs cartes et reste affichée en bas." },
     defi: { label: 'Défi', help: 'Une épreuve, seul ou tous ensemble.' },
-    eau: { label: 'Pause', help: "Toutes les 8 cartes, tout le monde boit de l'eau." },
+    eau: { label: 'Pause', help: "Toutes les 8 cartes, un geste gentil entre amis, ou un verre d'eau en mode festif." },
   },
 }

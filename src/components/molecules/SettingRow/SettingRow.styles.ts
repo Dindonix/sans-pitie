@@ -8,11 +8,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
+    paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  label: {
+  texts: {
     flex: 1,
+  },
+  hint: {
+    color: colors.muted,
+    fontFamily: fonts.body,
+    fontSize: 15,
+    lineHeight: 21,
+  },
+  label: {
     color: colors.text,
     fontFamily: fonts.bold,
     fontSize: 18,

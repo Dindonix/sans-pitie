@@ -14,7 +14,7 @@ type GuidePanelProps = {
 
 export function GuidePanel({ onClose }: GuidePanelProps) {
   const texts = useTexts()
-  const { steps, vocabularyTitle, vocabulary, alcoholFree, kindsTitle, close } = texts.guide
+  const { steps, vocabularyTitle, vocabulary, score, kindsTitle, close } = texts.guide
 
   return (
     <View style={styles.panel}>
@@ -36,7 +36,7 @@ export function GuidePanel({ onClose }: GuidePanelProps) {
           {`\n${text}`}
         </Text>
       ))}
-      <Text style={styles.text}>{alcoholFree}</Text>
+      <Text style={styles.text}>{score}</Text>
 
       <Title size={24} style={styles.heading} role="heading">
         {kindsTitle}

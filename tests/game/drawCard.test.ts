@@ -15,7 +15,7 @@ function play(count: number, seed: number): Game {
 const seeds = [1, 2, 3, 4, 5]
 const getCards = (game: Game) => game.deals.map(({ cardId }) => getCard(cardId))
 
-it.each(seeds)('deals water every 8 cards, and only then (seed %i)', (seed) => {
+it.each(seeds)('deals a break every 8 cards, and only then (seed %i)', (seed) => {
   getCards(play(80, seed)).forEach((card, index) => {
     expect(card.kind === 'eau').toBe((index + 1) % 8 === 0)
   })
