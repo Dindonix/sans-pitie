@@ -27,8 +27,6 @@ export type CardDefinition = {
   ruleDuration?: number
   /** What the button at the bottom of the card does. */
   action?: 'pickPlayer' | 'pickOption' | 'bomb' | 'secret' | 'reveal'
-  /** Texts that replace the others in the festive mode. */
-  festive?: Record<Language, CardText>
 } & Record<Language, CardText>
 
 export type CardAction =

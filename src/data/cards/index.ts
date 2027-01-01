@@ -16,5 +16,5 @@ import { VOTES } from './votes'
  */
 export const CARDS: CardDefinition[] = [...VOTES, ...DUELS, ...TRUTHS, ...RULES, ...CHALLENGES]
 
-/** Breaks, dealt in turn instead of a card from the deck: a kind gesture, or water when festive. */
+/** Breaks, dealt in turn instead of a card from the deck: a kind gesture. */
 export const BREAK_CARDS: CardDefinition[] = BREAKS
