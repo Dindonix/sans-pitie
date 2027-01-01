@@ -56,6 +56,9 @@ export const en: Texts = {
     restartTimer: (seconds) => `Restart: ${seconds} s`,
     stopTimer: (seconds) => `${seconds} s, tap to stop`,
   },
+  dialog: {
+    close: 'Close',
+  },
   options: {
     title: 'Options',
     language: 'Language',
