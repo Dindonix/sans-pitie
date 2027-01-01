@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sans pitié">
+  <rect width="512" height="512" fill="#0e0a12"/>
+  <rect x="140" y="92" width="232" height="328" rx="40" fill="#463a52" transform="rotate(9 256 256)"/>
+  <g transform="rotate(-7 256 256)">
+    <rect x="140" y="92" width="232" height="328" rx="40" fill="#ff5038"/>
+    <path d="M222 150H290L278 292H234Z" fill="#0e0a12"/>
+    <rect x="229" y="312" width="54" height="50" fill="#0e0a12"/>
+  </g>
+</svg>
