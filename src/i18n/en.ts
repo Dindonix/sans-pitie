@@ -98,6 +98,6 @@ export const en: Texts = {
     verite: { label: 'Truth', help: 'An awkward question, or a secret mission.' },
     regle: { label: 'Rule', help: 'It applies for several cards and stays on screen at the bottom.' },
     defi: { label: 'Challenge', help: 'A test, alone or all together.' },
-    eau: { label: 'Break', help: 'Every 8 cards, a kind gesture between friends, or a glass of water in party mode.' },
+    eau: { label: 'Break', help: 'Every now and then, a kind gesture between friends.' },
   },
 }

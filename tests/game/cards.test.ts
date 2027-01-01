@@ -6,9 +6,7 @@ import type { CardDefinition, CardText } from '../../src/types/card'
 import { LANGUAGES } from '../../src/types/language'
 import { settings } from '../helpers'
 
-/** The festive texts are checked like those of any other card. */
-const festiveCards = BREAK_CARDS.flatMap((card) => (card.festive ? [{ ...card, ...card.festive }] : []))
-const allCards = [...CARDS, ...BREAK_CARDS, ...festiveCards]
+const allCards = [...CARDS, ...BREAK_CARDS]
 
 /** The ids of the cards that break a condition, to name them when a test fails. */
 const findInvalid = (isValid: (card: CardDefinition) => boolean) =>
@@ -39,13 +37,10 @@ it('gives the same amounts in every language', () => {
 })
 
 describe.each(LANGUAGES)('in %s', (language) => {
-  it('only mentions drinks on the breaks of the festive mode', () => {
+  it('never mentions drinks', () => {
     const drinks = /\beau\b|trinqu|alcool|\bwater\b|cheers|alcohol/i
-    const invalid = [...CARDS, ...BREAK_CARDS].filter((card) =>
-      getTexts(card[language]).some((text) => drinks.test(text)),
-    )
-    expect(invalid.map(({ id }) => id)).toEqual([])
-    expect(BREAK_CARDS.every(({ festive }) => festive !== undefined)).toBe(true)
+    const invalid = findInvalid((card) => !getTexts(card[language]).some((text) => drinks.test(text)))
+    expect(invalid).toEqual([])
   })
 
   it('has the texts that its rule and its action need', () => {

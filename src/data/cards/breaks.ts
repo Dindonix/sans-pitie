@@ -1,45 +1,4 @@
-import type { CardDefinition, CardText } from '../../types/card'
-import type { Language } from '../../types/language'
-
-/** In the festive mode, a break is the time to drink water. */
-const snack: Record<Language, CardText> = {
-  fr: {
-    title: 'Trêve',
-    text: "Un grand verre d'eau pour tout le monde, et on grignote quelque chose.",
-    outcomes: ["Le dernier à finir servira l'eau à la prochaine trêve"],
-  },
-  en: {
-    title: 'Truce',
-    text: 'A big glass of water for everyone, and have a snack.',
-    outcomes: ['The last to finish serves the water at the next truce'],
-  },
-}
-
-const checkUp: Record<Language, CardText> = {
-  fr: {
-    title: 'Trêve',
-    text: "Verre d'eau général. Chacun vérifie que son voisin de gauche va bien.",
-    outcomes: ['Fatigue ou tête qui tourne : on repasse aux points dans les options'],
-  },
-  en: {
-    title: 'Truce',
-    text: 'Water for everyone. Check that the person on your left is doing fine.',
-    outcomes: ['Tired or dizzy: switch back to points in the options'],
-  },
-}
-
-const freshAir: Record<Language, CardText> = {
-  fr: {
-    title: 'Trêve',
-    text: "De l'eau, de l'air, du pain. Trinquez, et chacun remercie quelqu'un pour un moment de l'année passée.",
-    outcomes: ['{no sips} sur cette carte'],
-  },
-  en: {
-    title: 'Truce',
-    text: 'Water, fresh air, some bread. Cheers, and everyone thanks someone for a moment from the past year.',
-    outcomes: ['{no sips} on this card'],
-  },
-}
+import type { CardDefinition } from '../../types/card'
 
 export const BREAKS: CardDefinition[] = [
   {
@@ -55,7 +14,6 @@ export const BREAKS: CardDefinition[] = [
       text: 'One by one, tell the person on your left about a quality people forget to mention.',
       outcomes: ['The only answer allowed is thank you'],
     },
-    festive: snack,
   },
   {
     id: 'treve-2',
@@ -70,7 +28,6 @@ export const BREAKS: CardDefinition[] = [
       text: 'Everyone does a small favor for the person on their right: bring them a snack, plug in their phone, give them the best seat…',
       outcomes: ['The game goes on once everyone has been looked after'],
     },
-    festive: checkUp,
   },
   {
     id: 'treve-3',
@@ -85,7 +42,6 @@ export const BREAKS: CardDefinition[] = [
       text: 'Everyone thanks someone at the table for a moment from the past year.',
       outcomes: ['{no sips} on this card'],
     },
-    festive: freshAir,
   },
   {
     id: 'ovation',
@@ -100,7 +56,6 @@ export const BREAKS: CardDefinition[] = [
       text: 'Everyone stands up and claps for {A} for ten seconds, like after a concert.',
       outcomes: ['{A} takes a bow, then says why {B} deserves some applause too'],
     },
-    festive: snack,
   },
   {
     id: 'absent',
@@ -115,7 +70,6 @@ export const BREAKS: CardDefinition[] = [
       text: 'Together, pick a friend who is not here tonight and send them a kind voice message.',
       outcomes: ['Everyone says at least one word in the message'],
     },
-    festive: checkUp,
   },
   {
     id: 'photo-de-groupe',
@@ -130,6 +84,5 @@ export const BREAKS: CardDefinition[] = [
       text: 'One photo all together. {A} picks the pose, and everyone makes their neighbor look good.',
       outcomes: ['{A} sends it to whoever wants it'],
     },
-    festive: freshAir,
   },
 ]

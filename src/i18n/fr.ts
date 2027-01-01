@@ -99,6 +99,6 @@ export const fr = {
     verite: { label: 'Vérité', help: 'Une question gênante, ou une mission secrète.' },
     regle: { label: 'Règle', help: "Elle s'applique pendant plusieurs cartes et reste affichée en bas." },
     defi: { label: 'Défi', help: 'Une épreuve, seul ou tous ensemble.' },
-    eau: { label: 'Pause', help: "Toutes les 8 cartes, un geste gentil entre amis, ou un verre d'eau en mode festif." },
+    eau: { label: 'Pause', help: 'De temps en temps, un geste gentil entre amis.' },
   },
 }

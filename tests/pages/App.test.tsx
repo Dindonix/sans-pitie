@@ -129,13 +129,12 @@ describe('game', () => {
     expect(screen.getByText('Le plus désigné prend 3 points')).toBeOnTheScreen()
   })
 
-  it('offers water on a break of the festive mode, and a kind gesture otherwise', async () => {
+  it('offers the same kind gesture on a break in both modes', async () => {
     await openOn('treve')
-    expect(screen.getByText(/verre d'eau/)).toBeOnTheScreen()
+    expect(screen.getByText('Compliments')).toBeOnTheScreen()
     await press('Options')
     await userEvent.press(screen.getByRole('switch', { name: /^Mode festif/ }))
     await press('Reprendre')
-    expect(screen.queryByText(/eau/)).toBeNull()
     expect(screen.getByText('Compliments')).toBeOnTheScreen()
   })
 
