@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Sans pitié",
+    "slug": "sans-pitie",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0e0a12",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0e0a12"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "lang": "fr",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "experiments": {
+      "baseUrl": "/sans-pitie"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/adaptive-icon.png",
+          "imageWidth": 260,
+          "backgroundColor": "#0e0a12"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}
