@@ -33,6 +33,14 @@
         outline: 3px solid #f6f1ea;
         outline-offset: 2px;
       }
+      /* Browsers paint a suggested name in yellow or blue, and forbid changing that color.
+         Clipping it to the text, which has its own color, leaves the field as it was. */
+      input:-webkit-autofill {
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: #f6f1ea;
+        caret-color: #f6f1ea;
+      }
     </style>
   </head>
   <body>

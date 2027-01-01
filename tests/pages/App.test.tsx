@@ -80,6 +80,10 @@ describe('menu', () => {
     expect(screen.getByText(/Tu choisis qui prend/)).toBeOnTheScreen()
     await press('Compris')
     expect(screen.queryByText(/Tu choisis qui prend/)).toBeNull()
+
+    await press('Comment jouer')
+    await press('Fermer')
+    expect(screen.queryByText(/Tu choisis qui prend/)).toBeNull()
   })
 
   it('switches the whole app to English, and remembers it', async () => {

@@ -57,6 +57,9 @@ export const fr = {
     restartTimer: (seconds: number) => `Relancer : ${seconds} s`,
     stopTimer: (seconds: number) => `${seconds} s, toucher pour arrêter`,
   },
+  dialog: {
+    close: 'Fermer',
+  },
   options: {
     title: 'Options',
     language: 'Langue',

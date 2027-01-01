@@ -11,6 +11,23 @@ export function MenuIcon() {
   )
 }
 
+export function CloseIcon() {
+  return (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke={colors.text}
+      strokeWidth={3.5}
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <Path d="M3 3L17 17M17 3L3 17" />
+    </Svg>
+  )
+}
+
 /** Three chevrons pointing in the direction of the swipe. */
 export function SwipeIcon() {
   return (

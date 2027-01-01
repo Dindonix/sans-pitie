@@ -17,11 +17,23 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     overflow: 'hidden',
   },
-  content: {
-    paddingHorizontal: 20,
-    paddingVertical: 22,
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingTop: 14,
+    paddingBottom: 10,
+    paddingLeft: 20,
+    paddingRight: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
   title: {
-    marginBottom: 14,
+    flex: 1,
+  },
+  content: {
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 22,
   },
 })
