@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta
+      name="description"
+      content="Jeu de soirée à cartes entre adultes, à jouer sur un seul téléphone qui tourne. Avec ou sans alcool, même hors ligne."
+    />
+    <meta name="theme-color" content="#0e0a12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sans pitié" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #0e0a12;
+        color-scheme: dark;
+      }
+      #root {
+        display: flex;
+      }
+      :focus-visible {
+        outline: 3px solid #f6f1ea;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Active JavaScript pour jouer à Sans pitié.</noscript>
+    <div id="root"></div>
+    <script>
+      // The service worker only exists in the build, see workbox-config.js.
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        navigator.serviceWorker.register('sw.js').catch(() => {})
+        // Cache of the first version of the game, which Workbox does not know.
+        caches.delete('sans-pitie-2').catch(() => {})
+      }
+    </script>
+  </body>
+</html>
