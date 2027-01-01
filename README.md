@@ -1,4 +1,4 @@
-# Sans pitié
+# Bad Friends
 
 Jeu de cartes de soirée, à jouer sur un seul téléphone qui tourne. En français et en anglais, avec ou sans alcool. Un seul code, en React Native et TypeScript, pour :
 

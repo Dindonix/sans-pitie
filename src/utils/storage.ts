@@ -8,6 +8,7 @@ import {
 import { detectLanguage } from './detectLanguage'
 import { readLegacySave } from './legacySave'
 
+// The game was first called "Sans pitié": a new key would lose the saved games.
 const KEY = 'sans-pitie-v3'
 
 /** The game must stay playable when the storage is full, blocked or damaged. */
