@@ -1,7 +1,7 @@
 import { createGame } from '../src/game/game'
 import type { Deal, Game, Random, Settings } from '../src/types/game'
 
-export const settings: Settings = { language: 'fr', alcoholFree: false, sound: true }
+export const settings: Settings = { language: 'fr', festive: true, sound: true }
 
 export const NAMES = ['Ada', 'Bob', 'Cleo', 'Dan']
 

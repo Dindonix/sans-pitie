@@ -10,12 +10,12 @@ it('names the players', () => {
 })
 
 it.each([
-  ['fr', false, '1 gorgée, 3 gorgées, des gorgées, Aucune gorgée'],
-  ['fr', true, '1 point, 3 points, des points, Aucun point'],
-  ['en', false, '1 sip, 3 sips, sips, No sips'],
-  ['en', true, '1 point, 3 points, points, No points'],
-] as const)('writes the amounts (%s, alcohol-free: %s)', (language, alcoholFree, expected) => {
-  expect(format('{1g}, {3g}, {sips}, {no sips}', { language, alcoholFree })).toBe(expected)
+  ['fr', true, '1 gorgée, 3 gorgées, des gorgées, Aucune gorgée'],
+  ['fr', false, '1 point, 3 points, des points, Aucun point'],
+  ['en', true, '1 sip, 3 sips, sips, No sips'],
+  ['en', false, '1 point, 3 points, points, No points'],
+] as const)('writes the amounts (%s, festive: %s)', (language, festive, expected) => {
+  expect(format('{1g}, {3g}, {sips}, {no sips}', { language, festive })).toBe(expected)
 })
 
 it('does not interpret special characters in names', () => {

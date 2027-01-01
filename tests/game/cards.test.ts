@@ -1,4 +1,4 @@
-import { CARDS, WATER_CARDS } from '../../src/data/cards'
+import { CARDS, BREAK_CARDS } from '../../src/data/cards'
 import { LEGACY_CARD_IDS } from '../../src/data/legacyCardIds'
 import { getTexts, hasCard } from '../../src/game/cards'
 import { formatText } from '../../src/game/formatText'
@@ -6,14 +6,18 @@ import type { CardDefinition, CardText } from '../../src/types/card'
 import { LANGUAGES } from '../../src/types/language'
 import { settings } from '../helpers'
 
-const allCards = [...CARDS, ...WATER_CARDS]
+/** The festive texts are checked like those of any other card. */
+const festiveCards = BREAK_CARDS.flatMap((card) => (card.festive ? [{ ...card, ...card.festive }] : []))
+const allCards = [...CARDS, ...BREAK_CARDS, ...festiveCards]
 
 /** The ids of the cards that break a condition, to name them when a test fails. */
 const findInvalid = (isValid: (card: CardDefinition) => boolean) =>
   allCards.filter((card) => !isValid(card)).map(({ id }) => id)
 
 it('gives every card a unique id', () => {
-  expect(new Set(allCards.map(({ id }) => id)).size).toBe(allCards.length)
+  expect(new Set([...CARDS, ...BREAK_CARDS].map(({ id }) => id)).size).toBe(
+    CARDS.length + BREAK_CARDS.length,
+  )
 })
 
 it('still knows the order of the cards of the first version', () => {
@@ -35,6 +39,15 @@ it('gives the same amounts in every language', () => {
 })
 
 describe.each(LANGUAGES)('in %s', (language) => {
+  it('only mentions drinks on the breaks of the festive mode', () => {
+    const drinks = /\beau\b|trinqu|alcool|\bwater\b|cheers|alcohol/i
+    const invalid = [...CARDS, ...BREAK_CARDS].filter((card) =>
+      getTexts(card[language]).some((text) => drinks.test(text)),
+    )
+    expect(invalid.map(({ id }) => id)).toEqual([])
+    expect(BREAK_CARDS.every(({ festive }) => festive !== undefined)).toBe(true)
+  })
+
   it('has the texts that its rule and its action need', () => {
     const invalid = findInvalid((card) => {
       const { rule, mission, answer, draw } = card[language]
@@ -58,7 +71,7 @@ describe.each(LANGUAGES)('in %s', (language) => {
     expect(invalid).toEqual([])
   })
 
-  it('writes every amount as a placeholder, for the alcohol-free mode', () => {
+  it('writes every amount as a placeholder, to count points or sips', () => {
     const invalid = findInvalid((card) =>
       getTexts(card[language]).every((text) => !/gorgée|\bsips?\b(?!\})/.test(text)),
     )

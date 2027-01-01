@@ -19,7 +19,7 @@ const press = (name: string) => userEvent.press(screen.getByRole('button', { nam
 async function openOn(...cardIds: string[]) {
   await AsyncStorage.setItem(KEY, JSON.stringify({ game: gameWith(cardIds), settings }))
   await render(<App />)
-  await screen.findByText(/avec ou sans alcool/)
+  await screen.findByText(/à partir de 3 joueurs/)
   await press('Reprendre la partie')
 }
 
@@ -29,7 +29,7 @@ describe('menu', () => {
   async function openMenu(game: Game | null = null) {
     await AsyncStorage.setItem(KEY, JSON.stringify({ game, settings }))
     await render(<App />)
-    await screen.findByText(/avec ou sans alcool/)
+    await screen.findByText(/à partir de 3 joueurs/)
   }
 
   it('asks for the players, then deals the first card', async () => {
@@ -114,13 +114,25 @@ describe('game', () => {
     expect(screen.getByText(/Cleo prend 1 gorgée\.$/)).toBeOnTheScreen()
   })
 
-  it('counts points in the alcohol-free mode', async () => {
+  it('switches between the festive mode and points', async () => {
     await openOn('le-naufrage')
     expect(screen.getByText('Le plus désigné prend 3 gorgées')).toBeOnTheScreen()
     await press('Options')
-    await userEvent.press(screen.getByRole('switch', { name: 'Sans alcool, avec des points' }))
+    expect(screen.getByText(/Personne ne conduit après/)).toBeOnTheScreen()
+    await userEvent.press(screen.getByRole('switch', { name: /^Mode festif/ }))
+    expect(screen.queryByText(/alcool/)).toBeNull()
     await press('Reprendre')
     expect(screen.getByText('Le plus désigné prend 3 points')).toBeOnTheScreen()
+  })
+
+  it('offers water on a break of the festive mode, and a kind gesture otherwise', async () => {
+    await openOn('treve')
+    expect(screen.getByText(/verre d'eau/)).toBeOnTheScreen()
+    await press('Options')
+    await userEvent.press(screen.getByRole('switch', { name: /^Mode festif/ }))
+    await press('Reprendre')
+    expect(screen.queryByText(/eau/)).toBeNull()
+    expect(screen.getByText('Compliments')).toBeOnTheScreen()
   })
 
   it('changes the language in the middle of a game', async () => {

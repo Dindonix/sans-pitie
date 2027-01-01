@@ -1,6 +1,6 @@
 # Bad Friends
 
-Jeu de cartes de soirée, à jouer sur un seul téléphone qui tourne. En français et en anglais, avec ou sans alcool. Un seul code, en React Native et TypeScript, pour :
+Jeu de cartes de soirée, à jouer sur un seul téléphone qui tourne. En français et en anglais, avec des points ou, en mode festif, des gorgées. Un seul code, en React Native et TypeScript, pour :
 
 - la **web app**, installable et jouable hors ligne : <https://dindonix.github.io/sans-pitie/> ;
 - des **apps iOS et Android**, à publier plus tard sur les stores.
@@ -63,7 +63,7 @@ Les cartes sont dans [`src/data/cards`](./src/data/cards), un fichier par type. 
 }
 ```
 
-`{A}` et `{B}` deviennent deux joueurs, `{2g}` devient « 2 gorgées » ou « 2 points ». Chaque conséquence dit qui prend ou distribue. Les tests le vérifient, et comparent les deux langues.
+`{A}` et `{B}` deviennent deux joueurs, `{2g}` devient « 2 points », ou « 2 gorgées » en mode festif. Chaque conséquence dit qui prend ou distribue. Les tests le vérifient, et comparent les deux langues.
 
 ## Choix techniques
 

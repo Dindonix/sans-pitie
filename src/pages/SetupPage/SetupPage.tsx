@@ -39,10 +39,11 @@ export function SetupPage(props: SetupPageProps) {
         onSubmit={(entries) => onStart(entries.map(({ name }) => name))}
       >
         <SettingRow
-          label={texts.options.alcoholFree}
-          checked={settings.alcoholFree}
+          label={texts.options.festive}
+          hint={texts.options.festiveHint}
+          checked={settings.festive}
           color={colors.accent}
-          onChange={(alcoholFree) => onChangeSettings({ ...settings, alcoholFree })}
+          onChange={(festive) => onChangeSettings({ ...settings, festive })}
         />
       </PlayersForm>
     </MenuLayout>

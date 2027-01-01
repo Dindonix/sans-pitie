@@ -4,7 +4,7 @@ import type { Texts } from './texts'
 export const en: Texts = {
   home: {
     tagline: 'One phone to pass around, merciless cards.',
-    audience: 'For adults, with or without alcohol.',
+    audience: 'For adults, 3 players or more.',
     resume: 'Resume game',
     progress: (number, names) => `Card ${number}, with ${names}`,
     newGame: 'New game',
@@ -59,7 +59,8 @@ export const en: Texts = {
   options: {
     title: 'Options',
     language: 'Language',
-    alcoholFree: 'Alcohol-free, with points',
+    festive: 'Party mode',
+    festiveHint: '(give out sips to your friends)',
     sound: 'Sounds',
     editPlayers: 'Change players',
     restart: 'Play again with the same players',
@@ -67,8 +68,9 @@ export const en: Texts = {
     quit: 'Back to menu',
     close: 'Resume',
     cancel: 'Cancel',
+    skip: 'Anyone can skip a card, no questions asked.',
     safety:
-      'Anyone can skip a card or play without alcohol. Nobody drives afterwards. If someone cannot be woken up or has trouble breathing: lay them on their side, stay with them and call the emergency services (112 in Europe).',
+      'Anyone can skip a card or play without alcohol, by switching back to points. Nobody drives afterwards. If someone cannot be woken up or has trouble breathing: lay them on their side, stay with them and call the emergency services (112 in Europe).',
   },
   guide: {
     steps: [
@@ -78,12 +80,12 @@ export const en: Texts = {
     ],
     vocabularyTitle: 'The words',
     vocabulary: [
-      { term: 'Take', text: 'You drink, or you get points in alcohol-free mode.' },
+      { term: 'Take', text: 'You get points, or sips in party mode.' },
       { term: 'Give out', text: 'You choose who takes, one person or several.' },
       { term: 'The most pointed at', text: 'The person most people point at. In a tie, everyone tied.' },
       { term: 'Swap', text: "Don't like a card? Replace it, with no penalty." },
     ],
-    alcoholFree: 'Without alcohol, keep track of your points: at the end, the lowest score wins.',
+    score: 'Keep track of your points: at the end, the lowest score wins.',
     kindsTitle: 'The cards',
     close: 'Got it',
   },
@@ -93,6 +95,6 @@ export const en: Texts = {
     verite: { label: 'Truth', help: 'An awkward question, or a secret mission.' },
     regle: { label: 'Rule', help: 'It applies for several cards and stays on screen at the bottom.' },
     defi: { label: 'Challenge', help: 'A test, alone or all together.' },
-    eau: { label: 'Break', help: 'Every 8 cards, everyone drinks water.' },
+    eau: { label: 'Break', help: 'Every 8 cards, a kind gesture between friends, or a glass of water in party mode.' },
   },
 }

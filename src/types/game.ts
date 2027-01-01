@@ -29,8 +29,8 @@ export type Game = {
 
 export type Settings = {
   language: Language
-  /** Counts points instead of sips. */
-  alcoholFree: boolean
+  /** Counts sips instead of points. */
+  festive: boolean
   sound: boolean
 }
 

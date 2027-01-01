@@ -12,7 +12,7 @@ export type SavedState = {
 }
 
 export function createState(language: Language): SavedState {
-  return { game: null, settings: { language, alcoholFree: false, sound: true } }
+  return { game: null, settings: { language, festive: false, sound: true } }
 }
 
 type Json = Record<string, unknown>
@@ -62,7 +62,7 @@ export function parseSavedState(text: string | null, language: Language): SavedS
     game: isGame(data.game) ? data.game : null,
     settings: {
       language: LANGUAGES.find((known) => known === settings.language) ?? language,
-      alcoholFree: settings.alcoholFree === true,
+      festive: settings.festive === true,
       sound: settings.sound !== false,
     },
   }
@@ -71,12 +71,12 @@ export function parseSavedState(text: string | null, language: Language): SavedS
 /**
  * Reads a save of the first version of the game. It kept texts instead of card ids, so the
  * game goes on at the same number with a new card, and without the rule in progress.
- * This version was only in French.
+ * This version was only in French, and counted sips unless told otherwise: points are the rule now.
  */
 export function parseLegacyState(text: string | null): SavedState | null {
   const data = parse(text)
   if (!isObject(data) || !isList(data.players, isString)) return null
-  const settings: Settings = { language: 'fr', alcoholFree: data.soft === true, sound: data.mute !== true }
+  const settings: Settings = { language: 'fr', festive: false, sound: data.mute !== true }
 
   // The first version saved a game with these names before asking for the real ones.
   const isPlaceholder = data.players.every((name, index) => name === `Joueur ${index + 1}`)

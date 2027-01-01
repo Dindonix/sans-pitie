@@ -22,10 +22,10 @@ const PLACEHOLDER = /\{(?:(A|B)|(\d+)g|(sips)|(no sips))\}/g
 /** Fills the placeholders of a card text. They are described in `data/cards`. */
 export function formatText(
   text: string,
-  { language, alcoholFree }: Settings,
+  { language, festive }: Settings,
   { a, b }: { a: string; b: string } = { a: '', b: '' },
 ): string {
-  const units = (alcoholFree ? points : sips)[language]
+  const units = (festive ? sips : points)[language]
   return text.replace(PLACEHOLDER, (_match, player, count, some) => {
     if (player) return player === 'A' ? a : b
     if (count) return `${count} ${Number(count) > 1 ? units.many : units.one}`

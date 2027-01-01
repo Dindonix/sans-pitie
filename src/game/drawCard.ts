@@ -1,10 +1,10 @@
-import { CARDS, WATER_CARDS } from '../data/cards'
+import { CARDS, BREAK_CARDS } from '../data/cards'
 import type { CardDefinition } from '../types/card'
 import type { Game, Random } from '../types/game'
 import { getCard } from './cards'
 import { getRules } from './rules'
 
-const WATER_EVERY = 8
+const BREAK_EVERY = 8
 /** Under this number of available cards, the oldest ones come back in the deck. */
 const MIN_POOL = 6
 const SEEN_KEPT = 40
@@ -17,8 +17,8 @@ type Draw = {
 /** Draws the card for position `game.index`, whether or not there is already one there. */
 export function drawCard(game: Game, random: Random): Draw {
   const number = game.firstNumber + game.index
-  if (number % WATER_EVERY === 0) {
-    const card = WATER_CARDS[(number / WATER_EVERY) % WATER_CARDS.length]
+  if (number % BREAK_EVERY === 0) {
+    const card = BREAK_CARDS[(number / BREAK_EVERY) % BREAK_CARDS.length]
     return { card, seenCardIds: game.seenCardIds }
   }
 

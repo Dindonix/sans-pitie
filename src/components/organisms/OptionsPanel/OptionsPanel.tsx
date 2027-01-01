@@ -34,10 +34,11 @@ export function OptionsPanel(props: OptionsPanelProps) {
         />
       </View>
       <SettingRow
-        label={texts.options.alcoholFree}
-        checked={settings.alcoholFree}
+        label={texts.options.festive}
+        hint={texts.options.festiveHint}
+        checked={settings.festive}
         color={color}
-        onChange={(alcoholFree) => onChangeSettings({ ...settings, alcoholFree })}
+        onChange={(festive) => onChangeSettings({ ...settings, festive })}
       />
       <SettingRow
         label={texts.options.sound}
@@ -56,7 +57,7 @@ export function OptionsPanel(props: OptionsPanelProps) {
       <View style={styles.close}>
         <Button variant="primary" label={texts.options.close} onPress={onClose} />
       </View>
-      <Text style={styles.help}>{texts.options.safety}</Text>
+      <Text style={styles.help}>{settings.festive ? texts.options.safety : texts.options.skip}</Text>
     </View>
   )
 }
