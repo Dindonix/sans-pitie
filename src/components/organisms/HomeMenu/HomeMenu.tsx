@@ -15,20 +15,22 @@ export function HomeMenu({ progress, onResume, onNewGame, onOpenGuide }: HomeMen
   const texts = useTexts()
   return (
     <View style={styles.menu}>
+      <View style={styles.row}>
+        <Button
+          variant="next"
+          label={progress ? texts.home.resume : texts.home.newGame}
+          onPress={progress ? onResume : onNewGame}
+        />
+      </View>
       {progress && (
-        <>
-          <Button variant="primary" label={texts.home.resume} onPress={onResume} />
-          <Text style={styles.progress} numberOfLines={2}>
-            {texts.game.card(progress.number)} · {progress.playerNames.join(', ')}
-          </Text>
-        </>
+        <Text style={styles.progress} numberOfLines={1}>
+          {texts.home.progress(progress.number, progress.playerNames.join(', '))}
+        </Text>
       )}
-      <Button
-        variant={progress ? 'secondary' : 'primary'}
-        label={texts.home.newGame}
-        onPress={onNewGame}
-      />
-      <Button label={texts.home.howToPlay} onPress={onOpenGuide} />
+      <View style={[styles.row, styles.others]}>
+        {progress && <Button label={texts.home.newGame} onPress={onNewGame} />}
+        <Button label={texts.home.howToPlay} onPress={onOpenGuide} />
+      </View>
     </View>
   )
 }

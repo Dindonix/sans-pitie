@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
-import { Title } from '../../components/atoms/Title/Title'
-import { CardStack } from '../../components/molecules/CardStack/CardStack'
+import { View } from 'react-native'
 import { LanguageSwitch } from '../../components/molecules/LanguageSwitch/LanguageSwitch'
 import { Dialog } from '../../components/organisms/Dialog/Dialog'
 import { GuidePanel } from '../../components/organisms/GuidePanel/GuidePanel'
+import { HomeDeck } from '../../components/organisms/HomeDeck/HomeDeck'
 import { HomeMenu } from '../../components/organisms/HomeMenu/HomeMenu'
 import { MenuLayout } from '../../components/templates/MenuLayout/MenuLayout'
 import { useTexts } from '../../i18n/TextsContext'
@@ -36,16 +35,7 @@ export function HomePage(props: HomePageProps) {
         </View>
       }
     >
-      <CardStack style={styles.stack}>
-        <View style={styles.card}>
-          {/* The name of the game is the same in every language. */}
-          <Title size={92} style={styles.name} role="heading" aria-label="Sans pitié">
-            {'Sans\npitié'}
-          </Title>
-          <Text style={styles.tagline}>{texts.home.tagline}</Text>
-          <Text style={styles.audience}>{texts.home.audience}</Text>
-        </View>
-      </CardStack>
+      <HomeDeck reservedHeight={game ? 374 : 346} />
       <HomeMenu
         progress={
           game

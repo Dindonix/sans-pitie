@@ -6,6 +6,7 @@ export const fr = {
     tagline: 'Un téléphone qui tourne, des cartes sans pitié.',
     audience: 'Entre adultes, avec ou sans alcool.',
     resume: 'Reprendre la partie',
+    progress: (number: number, names: string) => `Carte ${number}, avec ${names}`,
     newGame: 'Nouvelle partie',
     howToPlay: 'Comment jouer',
   },

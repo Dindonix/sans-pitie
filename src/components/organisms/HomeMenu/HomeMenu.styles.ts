@@ -3,11 +3,17 @@ import { colors, fonts } from '../../../theme'
 
 export const styles = StyleSheet.create({
   menu: {
-    gap: 8,
     marginTop: 22,
   },
+  row: {
+    flexDirection: 'row',
+  },
+  others: {
+    justifyContent: 'space-evenly',
+    marginTop: 6,
+  },
   progress: {
-    marginBottom: 8,
+    marginTop: 8,
     color: colors.muted,
     fontFamily: fonts.body,
     fontSize: 15,
