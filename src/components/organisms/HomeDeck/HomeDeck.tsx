@@ -19,8 +19,14 @@ const backCards: { kind: CardKind; tilt: string }[] = [
 const MAX_WIDTH = 480
 /** The margins and paddings on both sides of the title. */
 const SIDES = 84
-/** Width of the longest line of the title, for a font size of 1. */
-const TITLE_RATIO = 1.9
+/** The name of the game, the same in every language. The ratio is its width for a font size of 1. */
+const nameLines = [
+  { word: 'Bad', ratio: 1.48 },
+  { word: 'Friends', ratio: 2.96 },
+]
+const LINE_HEIGHT = 1.08
+/** Height of the name for a width of 1, as each word fills the width. */
+const NAME_HEIGHT = nameLines.reduce((height, { ratio }) => height + LINE_HEIGHT / ratio, 0)
 
 type HomeDeckProps = {
   /** Height that the rest of the screen needs, to fit without scrolling. */
@@ -34,9 +40,9 @@ export function HomeDeck({ reservedHeight }: HomeDeckProps) {
   const deal = useDealAnimation(backCards.length + 1)
 
   const strip = clamp(26, window.height * 0.042, 38)
-  const fullWidthSize = (Math.min(window.width, MAX_WIDTH) - SIDES) / TITLE_RATIO
+  const fullWidth = Math.min(window.width, MAX_WIDTH) - SIDES
   const freeHeight = window.height - reservedHeight - strip * backCards.length
-  const titleSize = clamp(68, freeHeight / 2.16, fullWidthSize)
+  const nameWidth = clamp(140, freeHeight / NAME_HEIGHT, fullWidth)
 
   return (
     <View style={[styles.deck, { paddingTop: strip * backCards.length }]}>
@@ -56,15 +62,19 @@ export function HomeDeck({ reservedHeight }: HomeDeckProps) {
       <Animated.View
         style={[styles.front, { transform: [{ translateY: deal[backCards.length] }] }]}
       >
-        {/* The name of the game is the same in every language. */}
-        <Title
-          size={titleSize}
-          style={[styles.name, { lineHeight: titleSize * 1.08 }]}
-          role="heading"
-          aria-label="Sans pitié"
-        >
-          {'Sans\npitié'}
-        </Title>
+        <View style={styles.name} role="heading" aria-label="Bad Friends">
+          {nameLines.map(({ word, ratio }) => (
+            <Title
+              key={word}
+              size={nameWidth / ratio}
+              style={[styles.word, { lineHeight: (nameWidth / ratio) * LINE_HEIGHT }]}
+              numberOfLines={1}
+              aria-hidden
+            >
+              {word}
+            </Title>
+          ))}
+        </View>
         <Text style={styles.tagline}>{texts.home.tagline}</Text>
         <Text style={styles.audience}>{texts.home.audience}</Text>
       </Animated.View>

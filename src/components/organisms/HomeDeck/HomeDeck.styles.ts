@@ -32,6 +32,8 @@ export const styles = StyleSheet.create({
   name: {
     marginBottom: 'auto',
     marginLeft: -3,
+  },
+  word: {
     color: colors.ink,
     letterSpacing: -1,
   },
