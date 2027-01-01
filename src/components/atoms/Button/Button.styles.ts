@@ -25,7 +25,6 @@ export const styles = StyleSheet.create({
 
 const containers = StyleSheet.create({
   primary: { minHeight: 56, backgroundColor: colors.text },
-  secondary: { minHeight: 56, borderWidth: 2, borderColor: colors.border },
   back: { alignItems: 'flex-start', marginLeft: -14 },
   next: { flex: 1, minHeight: 60, borderRadius: 16, backgroundColor: colors.text },
   dark: { backgroundColor: colors.ink },
@@ -44,7 +43,6 @@ const containers = StyleSheet.create({
 
 const texts = StyleSheet.create({
   primary: { color: colors.ink },
-  secondary: {},
   back: { color: '#d5ccda' },
   next: { color: colors.ink, fontFamily: fonts.display, fontSize: 25, lineHeight: 32 },
   dark: {},
@@ -56,7 +54,6 @@ const texts = StyleSheet.create({
 
 export const variants = {
   primary: { container: containers.primary, text: texts.primary },
-  secondary: { container: containers.secondary, text: texts.secondary },
   back: { container: containers.back, text: texts.back },
   next: { container: containers.next, text: texts.next },
   dark: { container: containers.dark, text: texts.dark },

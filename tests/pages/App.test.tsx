@@ -57,7 +57,7 @@ describe('menu', () => {
 
   it('resumes the game, and comes back to the menu', async () => {
     await openMenu(gameWith(['le-naufrage', 'le-futur']))
-    expect(screen.getByText('Carte 2 · Ada, Bob, Cleo, Dan')).toBeOnTheScreen()
+    expect(screen.getByText('Carte 2, avec Ada, Bob, Cleo, Dan')).toBeOnTheScreen()
     await press('Reprendre la partie')
     expect(screen.getByText('Le futur')).toBeOnTheScreen()
     await press('Options')

@@ -33,8 +33,8 @@ src/
 │   ├── molecules/    AlertOverlay, AnswerReveal, Bomb, CardStack, Countdown, EndedRule,
 │   │                 LanguageSwitch, OutcomeList, PlayerField, RandomPicker, RuleItem,
 │   │                 SecretReader, SettingRow, Toast
-│   ├── organisms/    Dialog, GameCard, GameFooter, GuidePanel, Header, HomeMenu, OptionsPanel,
-│   │                 PlayersForm, RulesPanel
+│   ├── organisms/    Dialog, GameCard, GameFooter, GuidePanel, Header, HomeDeck, HomeMenu,
+│   │                 OptionsPanel, PlayersForm, RulesPanel
 │   └── templates/    GameLayout, MenuLayout
 └── pages/            HomePage, SetupPage, GamePage
 tests/

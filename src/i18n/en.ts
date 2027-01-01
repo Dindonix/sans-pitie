@@ -6,6 +6,7 @@ export const en: Texts = {
     tagline: 'One phone to pass around, merciless cards.',
     audience: 'For adults, with or without alcohol.',
     resume: 'Resume game',
+    progress: (number, names) => `Card ${number}, with ${names}`,
     newGame: 'New game',
     howToPlay: 'How to play',
   },
