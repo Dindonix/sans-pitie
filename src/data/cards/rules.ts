@@ -1,0 +1,191 @@
+import type { CardDefinition } from '../../types/card'
+
+export const RULES: CardDefinition[] = [
+  {
+    id: 'main-faible',
+    kind: 'regle',
+    ruleDuration: 4,
+    fr: {
+      title: 'Main faible',
+      text: 'On ne tient plus son verre que de la main faible : la gauche pour les droitiers, la droite pour les gauchers.',
+      outcomes: ['Celui qui oublie prend {1g}'],
+      rule: 'Verre dans la main faible',
+    },
+    en: {
+      title: 'Weaker hand',
+      text: 'Hold your glass only with your weaker hand: left if you are right-handed, right if you are left-handed.',
+      outcomes: ['Whoever forgets takes {1g}'],
+      rule: 'Glass in your weaker hand',
+    },
+  },
+  {
+    id: 'le-surnom',
+    kind: 'regle',
+    ruleDuration: 5,
+    fr: {
+      title: 'Le surnom',
+      text: 'Le groupe donne un surnom ridicule à {A}. Son vrai prénom est désormais interdit.',
+      outcomes: ['Celui qui dit son vrai prénom prend {1g}'],
+      rule: 'Le prénom de {A} est interdit',
+    },
+    en: {
+      title: 'The nickname',
+      text: 'The group gives {A} a ridiculous nickname. Their real name is now forbidden.',
+      outcomes: ['Whoever says the real name takes {1g}'],
+      rule: "{A}'s real name is forbidden",
+    },
+  },
+  {
+    id: 'le-garde-du-corps',
+    kind: 'regle',
+    ruleDuration: 4,
+    fr: {
+      title: 'Le garde du corps',
+      text: '{A} protège {B}. Chaque fois que {B} doit prendre {sips}, {A} prend {1g} à sa place.',
+      outcomes: ['{B} oublie de dire merci : {B} prend {1g}'],
+      rule: '{A} protège {B}',
+    },
+    en: {
+      title: 'The bodyguard',
+      text: '{A} protects {B}. Each time {B} has to take {sips}, {A} takes {1g} instead.',
+      outcomes: ['{B} forgets to say thank you: {B} takes {1g}'],
+      rule: '{A} protects {B}',
+    },
+  },
+  {
+    id: 'troisieme-personne',
+    kind: 'regle',
+    ruleDuration: 4,
+    fr: {
+      title: 'Troisième personne',
+      text: '{A} doit parler de soi à la troisième personne, par exemple : « {A} a faim ».',
+      outcomes: ['Chaque « je » : {A} prend {1g}'],
+      rule: '{A} parle à la 3e personne',
+    },
+    en: {
+      title: 'Third person',
+      text: '{A} must talk about themselves in the third person, for example: "{A} is hungry".',
+      outcomes: ['Each "I": {A} takes {1g}'],
+      rule: '{A} speaks in the third person',
+    },
+  },
+  {
+    id: 'le-pouce',
+    kind: 'regle',
+    ruleDuration: 5,
+    fr: {
+      title: 'Le pouce',
+      text: '{A} devient maître du pouce. Quand son pouce se pose sur la table, tout le monde doit faire pareil.',
+      outcomes: ['Le dernier à poser le pouce prend {1g}'],
+      rule: '{A} est maître du pouce',
+    },
+    en: {
+      title: 'Thumb master',
+      text: '{A} becomes the thumb master. When they put their thumb on the table, everyone must do the same.',
+      outcomes: ['The last thumb on the table takes {1g}'],
+      rule: '{A} is the thumb master',
+    },
+  },
+  {
+    id: 'zero-telephone',
+    kind: 'regle',
+    ruleDuration: 6,
+    fr: {
+      title: 'Zéro téléphone',
+      text: "Tous les téléphones sont posés sur la table, sauf celui du jeu. Interdit d'y toucher.",
+      outcomes: ['Celui qui touche le sien prend {3g}'],
+      rule: 'Interdit de toucher son téléphone',
+    },
+    en: {
+      title: 'No phones',
+      text: 'All phones go on the table, except the one with the game. Do not touch them.',
+      outcomes: ['Whoever touches theirs takes {3g}'],
+      rule: 'Do not touch your phone',
+    },
+  },
+  {
+    id: 'vouvoiement',
+    kind: 'regle',
+    ruleDuration: 4,
+    fr: {
+      title: 'Vouvoiement',
+      text: 'Tout le monde se vouvoie.',
+      outcomes: ['Celui qui tutoie prend {1g}'],
+      rule: 'Vouvoiement obligatoire',
+    },
+    en: {
+      title: 'Your Majesty',
+      text: 'Everyone must add "Your Majesty" when speaking to someone.',
+      outcomes: ['Whoever forgets takes {1g}'],
+      rule: 'Say "Your Majesty" to everyone',
+    },
+  },
+  {
+    id: 'le-mot-magique',
+    kind: 'regle',
+    ruleDuration: 5,
+    fr: {
+      title: 'Le mot magique',
+      text: '{A} choisit un mot courant et le dit à voix haute. Ce mot devient interdit pour tout le monde.',
+      outcomes: ['Celui qui le dit prend {1g}'],
+      rule: 'Le mot choisi par {A} est interdit',
+    },
+    en: {
+      title: 'The magic word',
+      text: '{A} chooses a common word and says it out loud. That word is now forbidden for everyone.',
+      outcomes: ['Whoever says it takes {1g}'],
+      rule: 'The word chosen by {A} is forbidden',
+    },
+  },
+  {
+    id: 'majordome',
+    kind: 'regle',
+    ruleDuration: 4,
+    fr: {
+      title: 'Majordome',
+      text: "{A} doit commencer par « Bien sûr, mon ami » chaque fois qu'on lui pose une question.",
+      outcomes: ['Chaque oubli : {A} prend {1g}'],
+      rule: '{A} répond « Bien sûr, mon ami »',
+    },
+    en: {
+      title: 'The butler',
+      text: '{A} must start with "Certainly, my friend" whenever someone asks them a question.',
+      outcomes: ['Each time they forget: {A} takes {1g}'],
+      rule: '{A} answers "Certainly, my friend"',
+    },
+  },
+  {
+    id: 'applaudissements',
+    kind: 'regle',
+    ruleDuration: 3,
+    fr: {
+      title: 'Applaudissements',
+      text: 'Chaque fois que {A} finit de parler, {B} applaudit.',
+      outcomes: ['Chaque oubli : {B} prend {1g}'],
+      rule: '{B} applaudit {A}',
+    },
+    en: {
+      title: 'Applause',
+      text: 'Each time {A} finishes talking, {B} applauds.',
+      outcomes: ['Each time they forget: {B} takes {1g}'],
+      rule: '{B} applauds {A}',
+    },
+  },
+  {
+    id: 'interdiction-de-pointer',
+    kind: 'regle',
+    ruleDuration: 5,
+    fr: {
+      title: 'Interdiction de pointer',
+      text: "Interdit de montrer quelqu'un du doigt, sauf si une carte le demande. Utilisez le coude.",
+      outcomes: ['Celui qui pointe du doigt prend {1g}'],
+      rule: 'On pointe avec le coude',
+    },
+    en: {
+      title: 'No pointing',
+      text: 'Do not point your finger at anyone, unless a card asks for it. Use your elbow.',
+      outcomes: ['Whoever points a finger takes {1g}'],
+      rule: 'Point with your elbow',
+    },
+  },
+]
